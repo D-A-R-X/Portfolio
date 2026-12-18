@@ -1193,8 +1193,9 @@ uniform float uYHi;`)
     // release for the M5 CS); the atlas reads ~0.5 there and the material's
     // emissive is x11, so these scale to those strengths
     vec3 drl = mix(vec3(0.93, 0.965, 1.0) * 0.82, vec3(1.0, 0.67, 0.0) * 0.9, uYellow);
-    // hazards: amber (~6.5) on each flash, dark (~0.08) between
-    vec3 blades = mix(drl * uHead, mix(vec3(0.015), amber * 1.18, uBlink), uHaz);
+    // hazards: amber (~6.5) on each flash, keeping a soft ice-white DRL glow
+    // between pulses so the headlamp signature never disappears
+    vec3 blades = mix(drl * uHead, mix(drl * 0.42, amber * 1.18, uBlink), uHaz);
     // the end-of-scroll flash: laser ice-white high beam (~9)
     blades = mix(blades, vec3(0.97, 0.99, 1.0) * 1.64, uFlash);
     glow = blades * blade + vec3(0.95, 0.98, 1.0) * 4.5 * uFlash * projector;
